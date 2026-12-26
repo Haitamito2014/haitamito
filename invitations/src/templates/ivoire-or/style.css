@@ -1,0 +1,25 @@
+.iv-ivoire-or { --display: "Cormorant Garamond", "Aref Ruqaa", serif; --body: "Cormorant Garamond", "Amiri", serif; --gold: #b38b3a; --env-ink: #3a2e19; font-size: 1.1875rem; font-weight: 500; }
+.iv-ivoire-or[lang="ar"] { --display: "Aref Ruqaa", "Cormorant Garamond", serif; --body: "Amiri", "Cormorant Garamond", serif; font-weight: 400; }
+.io-hero { min-height: 100svh; display: grid; place-items: center; padding: 4.25rem .75rem 1rem; }
+.io-frame { position: relative; width: min(100%, 27rem); min-height: min(86svh, 46rem); display: grid; }
+.io-arch { overflow: visible; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--gold); stroke-width: 1; }
+.io-arch-out { stroke-width: 2.5; }
+.io-inside { position: relative; align-self: center; text-align: center; padding: 7rem 3rem 3rem; }
+.io-star { width: 3.25rem; fill: none; stroke: var(--gold); stroke-width: 1.3; }
+.io-message { margin-block: 1rem 1.5rem; white-space: pre-line; line-height: 1.55; }
+.io-inside h1 { font-size: clamp(2.75rem, 13vw, 4rem); color: var(--accent); line-height: 1.12; }
+.io-inside h1 span { display: block; }
+.io-inside h1 i { font-size: .6em; color: var(--gold); }
+[lang="ar"] .io-inside h1 i { font-style: normal; }
+.io-date { margin-top: 1.5rem; }
+.io-photo { display: block; width: min(100% - 3rem, 27rem); aspect-ratio: 4 / 5; object-fit: cover; margin: 1.5rem auto 0; padding: 9px; border: 1px solid var(--gold); }
+.io-rule { display: block; width: 15rem; margin-inline: auto; fill: none; stroke: var(--gold); }
+.iv-ivoire-or .iv-section > h2 { text-align: center; font-size: 2.5rem; color: var(--accent); }
+.iv-ivoire-or .iv-event { grid-template-columns: 1fr; text-align: center; justify-items: center; gap: .5rem; }
+.iv-ivoire-or .iv-event:first-child { border-top: 0; padding-top: 0; }
+.iv-ivoire-or .iv-event-date { display: flex; align-items: center; gap: 1rem; font-size: 1.0625rem; order: 2; }
+.iv-ivoire-or .iv-event-date span { border-block: 1px solid var(--gold); padding-block: .25rem; min-width: 6.5rem; }
+.iv-ivoire-or .iv-event-info { display: contents; }
+.iv-ivoire-or .iv-event h3 { order: 1; font-size: 2rem; }
+.iv-ivoire-or .iv-event-time, .iv-ivoire-or .iv-event-venue, .iv-ivoire-or .iv-event-address, .iv-ivoire-or .iv-event-actions { order: 3; justify-content: center; }
+.iv-ivoire-or .iv-seal svg { fill: var(--gold); }

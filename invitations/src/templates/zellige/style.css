@@ -1,0 +1,14 @@
+.iv-zellige { --display: "El Messiri", sans-serif; --body: "Readex Pro", sans-serif; --radius: 6px; font-weight: 400; }
+.iv-zellige h1, .iv-zellige h2, .iv-zellige h3 { font-weight: 600; }
+.zl-hero { position: relative; text-align: center; padding-top: 5.5rem; }
+.zl-tiles { position: absolute; inset: 0 0 auto; width: 100%; height: 21rem; }
+.zl-arch { position: relative; width: min(66vw, 17.5rem); aspect-ratio: 3 / 4; margin-inline: auto; border-radius: 50% 50% 0 0 / 37.5% 37.5% 0 0; overflow: hidden; background: var(--paper); border: 10px solid var(--paper); outline: 2px solid #e0a33c; display: grid; place-items: center; }
+.zl-arch img { width: 100%; height: 100%; object-fit: cover; }
+.zl-arch svg { width: 82%; }
+.zl-names { margin: 1.75rem 1.25rem 0; font-size: clamp(2.5rem, 12vw, 3.75rem); color: var(--accent); }
+.zl-names span { display: block; }
+.zl-names i { font-style: normal; font-size: .55em; color: #1c4c8c; }
+.zl-message { margin-top: 1.25rem; white-space: pre-line; font-size: 1.125rem; }
+.zl-count { margin-top: 3rem; padding-block: 2rem; background: var(--accent); color: #fff; }
+.zl-count .iv-count span { color: #d8ebe5; }
+.zl-band { display: block; width: 100%; height: 56px; }

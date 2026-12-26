@@ -1,0 +1,20 @@
+.iv-noir-blanc { --display: "Jost", "Reem Kufi", sans-serif; --body: "Jost", "Readex Pro", sans-serif; --seal-ink: #0d0d0d; font-weight: 400; }
+.iv-noir-blanc[lang="ar"] { --display: "Reem Kufi", "Jost", sans-serif; --body: "Readex Pro", "Jost", sans-serif; }
+.iv-noir-blanc h1, .iv-noir-blanc h2, .iv-noir-blanc h3 { font-weight: 600; }
+.nb-hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: 6.5rem 1.5rem 2.5rem; overflow: hidden; width: min(100%, 44rem); margin-inline: auto; }
+.nb-star { position: absolute; width: min(24rem, 52svh); inset-inline-end: -11rem; top: 34%; fill: none; stroke: #0d0d0d; stroke-width: 1.2; }
+.nb-hero h1 { position: relative; font-size: clamp(3.5rem, 19vw, 7rem); line-height: 1; }
+[lang="ar"] .nb-hero h1 { line-height: 1.25; }
+.nb-hero h1 span { display: block; overflow-wrap: anywhere; }
+.nb-foot { position: relative; display: grid; gap: 1.25rem; }
+.nb-date { display: flex; align-items: center; gap: .9rem; font-size: 1.125rem; }
+.nb-date strong { font: 600 4.5rem/1 var(--display); }
+.nb-message { max-width: 26rem; white-space: pre-line; background: var(--paper); font-size: 1.1875rem; }
+.nb-photo { display: block; width: 100%; max-height: 90svh; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.nb-count { background: #0d0d0d; color: #fff; padding-block: 2.25rem; }
+.nb-count .iv-count span { color: #cfcfcf; }
+.iv-noir-blanc .iv-section > h2 { font-size: 2.75rem; }
+.iv-noir-blanc .iv-event { border-top-width: 2px; }
+.iv-noir-blanc .iv-event-date { text-align: start; }
+.nb-rsvp { --ink: #fff; --muted: #b9b9b9; --accent: #fff; --on-accent: #0d0d0d; background: #0d0d0d; color: #fff; }
+.nb-rsvp .iv-error { color: #ff9d9d; }

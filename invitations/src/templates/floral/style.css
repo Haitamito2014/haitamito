@@ -1,0 +1,21 @@
+.iv-floral { --display: "Parisienne", "Amiri", cursive; --body: "Amiri", serif; --radius: 999px; --env-ink: #43203a; font-size: 1.1875rem; font-weight: 400; }
+.iv-floral[lang="ar"] { --display: "Amiri", serif; }
+.iv-floral[lang="ar"] h1, .iv-floral[lang="ar"] h2 { font-weight: 700; }
+.fl-hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding-block: 13rem 11rem; overflow: hidden; }
+.fl-branch { overflow: visible; position: absolute; width: min(80vw, 24rem); pointer-events: none; }
+.fl-top { top: -.75rem; left: -.75rem; }
+.fl-top-2 { top: -3rem; right: -4.5rem; width: min(62vw, 19rem); transform: scaleX(-1); }
+.fl-bottom { bottom: -.75rem; right: -.75rem; width: min(68vw, 21rem); transform: rotate(180deg); }
+.fl-center { text-align: center; }
+.fl-center img { width: 12.5rem; height: 12.5rem; object-fit: cover; border-radius: 50%; border: 6px solid #fff; box-shadow: 0 0 0 1px var(--line); margin-bottom: 1rem; }
+.fl-center h1 { font-size: clamp(2.75rem, 13vw, 4.25rem); color: var(--accent); overflow-wrap: anywhere; }
+.fl-center h1 i { font-style: normal; font-size: .7em; }
+.fl-message { margin-top: 1rem; white-space: pre-line; }
+.fl-date { margin-top: 1rem; font-weight: 700; }
+.fl-count { padding-block: 1.75rem; background: #fdeaf1; border-radius: 1.5rem; }
+.iv-floral .iv-section > h2 { font-size: 2.75rem; text-align: center; color: var(--accent); }
+.fl-rsvp { position: relative; background: #fdeff4; overflow: hidden; }
+.fl-rsvp .fl-branch { width: 15rem; }
+.fl-rsvp .iv-section { padding-top: 10rem; }
+.fl-rsvp .iv-field input, .fl-rsvp .iv-choice label:not([data-checked="true"]) { background: #fff; }
+.iv-floral .iv-choice label { border-radius: 1.75rem; }

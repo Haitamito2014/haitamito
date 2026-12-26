@@ -1,0 +1,45 @@
+@import "tailwindcss" source("../../");
+@import "@fontsource/el-messiri/arabic-600.css";
+@import "@fontsource/el-messiri/latin-600.css";
+@import "@fontsource/readex-pro/arabic-400.css";
+@import "@fontsource/readex-pro/latin-400.css";
+@import "@fontsource/readex-pro/arabic-600.css";
+@import "@fontsource/readex-pro/latin-600.css";
+
+@theme {
+  --font-sans: "Readex Pro", system-ui, sans-serif;
+  --font-display: "El Messiri", system-ui, sans-serif;
+  --color-majorelle: #2b2f9e;
+  --color-majorelle-deep: #1f2278;
+  --color-saffron: #f2a71b;
+  --color-ink: #1c1e3a;
+  --color-slate: #565a78;
+  --color-mist: #eff1f8;
+  --color-rule: #c9cde0;
+  --color-danger: #a3161e;
+  --color-leaf: #0b6b4a;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold text-balance; line-height: 1.2; }
+  :focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
+  button, summary, select, [type="checkbox"], [type="radio"] { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition-duration: .01ms !important; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center min-h-12 px-6 py-2 rounded-lg bg-majorelle text-white font-semibold text-center transition-colors hover:bg-majorelle-deep disabled:opacity-60; }
+  .btn-saffron { @apply bg-saffron text-ink hover:bg-[#ffba3d]; }
+  .btn-quiet { @apply bg-transparent text-majorelle border border-majorelle hover:bg-mist hover:text-majorelle; }
+  .field { @apply w-full min-h-12 px-3 py-2 rounded-lg border border-slate/60 bg-white text-ink text-base; }
+  .field[aria-invalid="true"] { @apply border-danger border-2; }
+  .page { @apply w-full max-w-5xl mx-auto px-5; }
+  .link { @apply underline underline-offset-4 decoration-1 hover:decoration-2; }
+}
+
+/* Le rabat de l'enveloppe : la première image du site est l'objet vendu. */
+.flap { position: relative; background: var(--color-majorelle); color: #fff; padding-bottom: 4rem; }
+.flap::after { content: ""; position: absolute; inset-inline: 0; top: calc(100% - 1px); height: clamp(5rem, 15vw, 11rem); background: var(--color-majorelle); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.flap-seal { position: absolute; z-index: 1; left: 50%; top: calc(100% + clamp(5rem, 15vw, 11rem)); width: 5.5rem; translate: -50% -62%; fill: var(--color-saffron); }

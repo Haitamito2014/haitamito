@@ -1,0 +1,67 @@
+name: invitations
+
+x-app: &app
+  build: { context: ., target: runner }
+  image: invitations-app
+  restart: unless-stopped
+  env_file: .env
+  environment: &app-env
+    DATABASE_URL: postgresql://invitations:${POSTGRES_PASSWORD:?à définir dans .env}@db:5432/invitations
+    STORAGE_DIR: /data/uploads
+  volumes: ["uploads:/data/uploads"]
+  logging: &logging { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: invitations, POSTGRES_DB: invitations, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?à définir dans .env}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U invitations"], interval: 5s, timeout: 3s, retries: 20 }
+    logging: *logging
+
+  # Migrations puis initialisation, une fois à chaque mise en ligne. Rejouable.
+  init:
+    build: { context: ., target: tools }
+    image: invitations-tools
+    command: sh -c "npx prisma migrate deploy && npm run db:seed"
+    env_file: .env
+    environment: *app-env
+    depends_on: { db: { condition: service_healthy } }
+
+  app:
+    <<: *app
+    # Accessible seulement depuis le serveur : Caddy ou un autre proxy est devant.
+    ports: ["127.0.0.1:${APP_PORT:-3000}:3000"]
+    depends_on: { init: { condition: service_completed_successfully } }
+
+  worker:
+    <<: *app
+    command: ["node", "worker.mjs"]
+    healthcheck: { disable: true }
+    depends_on: { init: { condition: service_completed_successfully } }
+
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    entrypoint: ["sh", "/backup.sh"]
+    environment: { PGHOST: db, PGUSER: invitations, PGDATABASE: invitations, PGPASSWORD: "${POSTGRES_PASSWORD:?à définir dans .env}" }
+    volumes: ["./docker/backup.sh:/backup.sh:ro", "uploads:/uploads:ro", "./backups:/backups"]
+    depends_on: { init: { condition: service_completed_successfully } }
+    logging: *logging
+
+  # Activé avec : docker compose --profile caddy up -d
+  caddy:
+    profiles: ["caddy"]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment: { APP_DOMAIN: "${APP_DOMAIN:-localhost}" }
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    depends_on: [app]
+    logging: *logging
+
+volumes:
+  db:
+  uploads:
+  caddy:

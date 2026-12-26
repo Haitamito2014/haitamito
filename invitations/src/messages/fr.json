@@ -1,0 +1,63 @@
+{
+  "meta": { "title": "Invitations digitales pour le Maroc", "description": "Mariage, khotba, henné, aqiqa, anniversaire, ftour : une invitation en arabe et en français, à partager sur WhatsApp." },
+  "nav": { "create": "Créer une invitation", "lost": "Retrouver mon invitation", "other": "العربية", "legal": "Mentions légales", "privacy": "Confidentialité" },
+  "home": {
+    "title": "Une invitation qui s'ouvre comme une vraie",
+    "lead": "Mariage, khotba, henné, aqiqa, anniversaire ou ftour. En arabe, en français ou dans les deux langues, envoyée sur WhatsApp.",
+    "cta": "Créer mon invitation", "price": "{price} par invitation, sans abonnement",
+    "models": "Choisissez un modèle", "modelsLead": "Ouvrez une démonstration pour voir ce que vos invités recevront.",
+    "demo": "Voir la démonstration", "choose": "Choisir ce modèle", "previewAlt": "Invitation, modèle {name}",
+    "how": "Comment ça marche",
+    "s1": "Remplissez les informations", "s1t": "Prénoms, lieux, dates, photo et musique. L'aperçu change pendant que vous écrivez.",
+    "s2": "Payez une seule fois", "s2t": "Par virement ou transfert d'argent. Votre invitation est activée dès que le paiement est validé.",
+    "s3": "Partagez le lien", "s3t": "Vos invités répondent sur la page. Vous suivez les présences et corrigez une adresse à tout moment.",
+    "none": "Aucun modèle n'est disponible pour le moment."
+  },
+  "form": {
+    "title": "Créer votre invitation", "editTitle": "Modifier l'invitation", "step": "Étape {n} sur {total}",
+    "steps": { "model": "Modèle", "hosts": "Hôtes", "events": "Événements", "media": "Photo et musique", "rsvp": "Réponses", "contact": "Vos coordonnées" },
+    "template": "Modèle", "languages": "Langues de l'invitation", "fr": "Français", "ar": "Arabe", "firstLang": "Langue affichée en premier",
+    "namesHelp": "Pour une aqiqa, un anniversaire ou un ftour, laissez le deuxième nom vide.",
+    "name1Fr": "Premier prénom, en français", "name2Fr": "Deuxième prénom, en français", "name1Ar": "Premier prénom, en arabe", "name2Ar": "Deuxième prénom, en arabe",
+    "messageFr": "Texte en français", "messageAr": "Texte en arabe", "messageHelp": "Laissez vide pour utiliser notre formule.",
+    "event": "Événement {n}", "addEvent": "Ajouter un événement", "removeEvent": "Retirer cet événement",
+    "type": "Type", "types": { "KHOTBA": "Khotba", "HENNA": "Henné", "WEDDING": "Mariage", "AQIQA": "Aqiqa", "BIRTHDAY": "Anniversaire", "FTOUR": "Ftour de Ramadan", "OTHER": "Autre" },
+    "titleFr": "Titre en français", "titleAr": "Titre en arabe", "titleHelp": "Facultatif : remplace le nom du type.",
+    "date": "Date", "time": "Heure (au Maroc)", "venueFr": "Lieu, en français", "venueAr": "Lieu, en arabe", "address": "Adresse",
+    "mapsUrl": "Lien Google Maps", "mapsHelp": "Facultatif : sans lien, le bouton Itinéraire cherche l'adresse.",
+    "photo": "Photo", "photoHelp": "JPEG, PNG ou WebP, 8 Mo au maximum.", "removeFile": "Retirer", "current": "Fichier déjà enregistré",
+    "music": "Musique", "musicNone": "Sans musique", "musicOwn": "Mon fichier mp3", "musicFile": "Fichier mp3", "musicHelp": "5 Mo au maximum.",
+    "musicRights": "Je confirme avoir le droit d'utiliser ce morceau.",
+    "allowCompanions": "Les invités peuvent venir accompagnés", "maxGuests": "Personnes au maximum par réponse", "allowChildren": "Les enfants sont bienvenus",
+    "rsvpPerEvent": "Demander une réponse pour chaque événement", "rsvpPerEventHelp": "Utile si certains invités ne viennent qu'au mariage, par exemple.",
+    "email": "E-mail", "emailHelp": "Nous y envoyons votre lien de gestion.", "phone": "Téléphone (facultatif)",
+    "consent": "J'accepte que ces informations soient utilisées pour créer et gérer mon invitation.", "readPrivacy": "Lire la page Confidentialité",
+    "next": "Continuer", "back": "Retour", "submit": "Enregistrer et passer au paiement", "save": "Enregistrer les modifications", "saving": "Enregistrement en cours",
+    "preview": "Aperçu", "showPreview": "Voir l'aperçu", "hidePreview": "Fermer l'aperçu"
+  },
+  "errors": {
+    "required": "Ce champ est obligatoire.", "tooLong": "Ce texte est trop long.", "localeRequired": "Choisissez au moins une langue.", "eventRequired": "Ajoutez au moins un événement.",
+    "dateInvalid": "Cette date n'existe pas.", "datePast": "Choisissez une date à venir.", "dateTooFar": "Choisissez une date dans les trois ans.", "timeInvalid": "Écrivez l'heure sous la forme 19:30.",
+    "mapsInvalid": "Collez un lien Google Maps qui commence par https://.", "emailInvalid": "Vérifiez l'adresse e-mail.", "phoneInvalid": "Vérifiez le numéro.",
+    "consentRequired": "Cochez cette case pour continuer.", "photoTooBig": "La photo dépasse 8 Mo.", "photoInvalid": "Envoyez une photo JPEG, PNG ou WebP.",
+    "musicTooBig": "Le fichier dépasse 5 Mo.", "musicInvalid": "Envoyez un fichier mp3.", "tooBig": "Les fichiers sont trop lourds.", "templateUnavailable": "Ce modèle n'est plus disponible. Choisissez-en un autre.",
+    "rateLimited": "Trop d'essais. Réessayez plus tard.", "unknown": "L'enregistrement a échoué. Vérifiez votre connexion et réessayez.", "summary": "Corrigez les champs signalés pour continuer."
+  },
+  "manage": {
+    "title": "Votre invitation", "keep": "Gardez l'adresse de cette page. Elle seule permet de modifier l'invitation et de voir les réponses.",
+    "status": { "DRAFT": "En attente de paiement", "ACTIVE": "En ligne", "SUSPENDED": "Suspendue" },
+    "suspended": "Cette invitation est suspendue. Les invités ne peuvent plus l'ouvrir.",
+    "seePreview": "Voir l'aperçu", "edit": "Modifier", "saved": "Les modifications sont enregistrées.",
+    "pay": "Paiement", "total": "Total", "options": "Options", "order": "Commander", "reference": "Référence", "refHelp": "Écrivez cette référence dans le motif du virement ou du transfert.",
+    "instructions": "Comment payer", "declare": "J'ai payé", "declared": "Paiement signalé. Nous le vérifions, puis votre invitation s'active toute seule. Cette page se met à jour.",
+    "share": "Partager", "whatsapp": "Partager sur WhatsApp", "waText": "{names} vous invitent. Ouvrez l'invitation : {url}", "waTextOne": "Vous êtes invité par {names}. Ouvrez l'invitation : {url}",
+    "copy": "Copier le lien", "copied": "Lien copié", "open": "Ouvrir l'invitation", "qr": "Télécharger le QR code", "qrAlt": "QR code de l'invitation",
+    "responses": "Réponses", "people": "Personnes attendues", "adults": "Adultes", "children": "Enfants", "accepted": "Réponses positives", "declined": "Absents",
+    "none": "Aucune réponse pour le moment. Partagez le lien pour recevoir les premières.", "csv": "Exporter en CSV",
+    "name": "Nom", "presence": "Présence", "count": "Personnes", "yes": "Présent", "no": "Absent", "delete": "Supprimer", "deleteLabel": "Supprimer la réponse de {name}",
+    "newLink": "Remplacer le lien de gestion", "newLinkHelp": "Si ce lien a été partagé par erreur, créez-en un autre. L'ancien cessera de fonctionner."
+  },
+  "lost": { "title": "Retrouver mon invitation", "lead": "Indiquez l'e-mail utilisé à la création. Nous y envoyons vos liens de gestion.", "send": "Recevoir mes liens", "done": "Si cette adresse correspond à une invitation, un e-mail va arriver dans quelques minutes.", "limited": "Trop de demandes. Réessayez dans une heure." },
+  "return": { "title": "Paiement en cours de vérification", "text": "Dès que la banque confirme le paiement, votre invitation est activée et vous recevez un e-mail." },
+  "notFound": { "title": "Page introuvable", "text": "Ce lien est incomplet ou n'est plus valable.", "home": "Aller à l'accueil" }
+}

@@ -1,0 +1,256 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum InvitationStatus {
+  DRAFT
+  ACTIVE
+  SUSPENDED
+}
+
+enum EventType {
+  KHOTBA
+  HENNA
+  WEDDING
+  AQIQA
+  BIRTHDAY
+  FTOUR
+  OTHER
+}
+
+enum OrderStatus {
+  AWAITING_PAYMENT
+  PAYMENT_DECLARED
+  PAID
+  CANCELLED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+}
+
+enum EmailKind {
+  DRAFT_CREATED
+  PAYMENT_INSTRUCTIONS
+  INVITATION_ACTIVATED
+  LINK_RECOVERY
+  ADMIN_PAYMENT_DECLARED
+}
+
+enum EmailStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+/// Le design vit dans src/templates ; la base ne garde que l'état commercial.
+model Template {
+  id        String   @id
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+model Customer {
+  id          String       @id @default(uuid())
+  email       String
+  phone       String?
+  locale      String       @default("fr")
+  consentAt   DateTime
+  createdAt   DateTime     @default(now())
+  invitations Invitation[]
+
+  @@index([email])
+}
+
+model Invitation {
+  id               String           @id @default(uuid())
+  slug             String           @unique
+  status           InvitationStatus @default(DRAFT)
+  templateId       String
+  /// "fr", "ar" ou les deux ; la première est la langue affichée d'abord.
+  locales          String[]
+  name1Fr          String           @default("")
+  name1Ar          String           @default("")
+  name2Fr          String           @default("")
+  name2Ar          String           @default("")
+  messageFr        String           @default("")
+  messageAr        String           @default("")
+  photoKey         String?
+  /// Morceau de la bibliothèque, exclusif avec musicKey.
+  musicTrack       String?
+  musicKey         String?
+  allowCompanions  Boolean          @default(true)
+  maxGuests        Int              @default(5)
+  allowChildren    Boolean          @default(true)
+  rsvpPerEvent     Boolean          @default(true)
+  /// Incrémenter révoque l'ancien lien de gestion.
+  linkVersion      Int              @default(1)
+  /// Date locale (AAAA-MM-JJ) du dernier événement : base de la purge.
+  lastEventDate    String
+  activatedAt      DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  customerId       String
+  customer         Customer         @relation(fields: [customerId], references: [id])
+  events           Event[]
+  rsvps            Rsvp[]
+  orders           Order[]
+  emails           EmailOutbox[]
+
+  @@index([status, lastEventDate])
+}
+
+model Event {
+  id           String      @id @default(uuid())
+  type         EventType
+  titleFr      String      @default("")
+  titleAr      String      @default("")
+  /// Heure murale au Maroc : ce que l'hôte a écrit, sans conversion.
+  date         String
+  time         String
+  venueFr      String      @default("")
+  venueAr      String      @default("")
+  address      String      @default("")
+  mapsUrl      String      @default("")
+  sortOrder    Int         @default(0)
+  invitationId String
+  invitation   Invitation  @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  rsvps        RsvpEvent[]
+
+  @@index([invitationId])
+}
+
+model Rsvp {
+  id           String      @id @default(uuid())
+  name         String
+  attending    Boolean
+  adults       Int         @default(1)
+  children     Int         @default(0)
+  consentAt    DateTime
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  invitationId String
+  invitation   Invitation  @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  events       RsvpEvent[]
+
+  @@index([invitationId, createdAt])
+}
+
+model RsvpEvent {
+  rsvpId  String
+  eventId String
+  rsvp    Rsvp   @relation(fields: [rsvpId], references: [id], onDelete: Cascade)
+  event   Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([rsvpId, eventId])
+}
+
+/// Conservée après la purge, sans lien vers le client ni l'invitation.
+model Order {
+  id           String      @id @default(uuid())
+  reference    String      @unique
+  status       OrderStatus @default(AWAITING_PAYMENT)
+  amount       Int
+  currency     String      @default("MAD")
+  /// Copie figée : [{ code, labelFr, labelAr, amount }]
+  items        Json
+  templateId   String
+  declaredAt   DateTime?
+  paidAt       DateTime?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  invitationId String?
+  invitation   Invitation? @relation(fields: [invitationId], references: [id], onDelete: SetNull)
+  payments     Payment[]
+
+  @@index([status, createdAt])
+  @@index([paidAt])
+}
+
+/// Aucune donnée de carte ne doit être enregistrée ici.
+model Payment {
+  id          String        @id @default(uuid())
+  provider    String
+  externalRef String?
+  status      PaymentStatus @default(PENDING)
+  amount      Int
+  createdAt   DateTime      @default(now())
+  confirmedAt DateTime?
+  orderId     String
+  order       Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, externalRef])
+  @@index([orderId])
+}
+
+/// Options payantes ajoutées depuis l'admin.
+model PriceOption {
+  id        String   @id @default(uuid())
+  labelFr   String
+  labelAr   String
+  amount    Int
+  active    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model AdminUser {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String
+  sessions     AdminSession[]
+}
+
+model AdminSession {
+  tokenHash String    @id
+  expiresAt DateTime
+  userId    String
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Pas de donnée personnelle de client ou d'invité dans « detail ».
+model AuditLog {
+  id        String   @id @default(uuid())
+  action    String
+  detail    String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+/// Le contenu est produit à l'envoi : aucun lien secret n'est stocké.
+model EmailOutbox {
+  id           String      @id @default(uuid())
+  kind         EmailKind
+  status       EmailStatus @default(PENDING)
+  attempts     Int         @default(0)
+  nextTryAt    DateTime    @default(now())
+  lastError    String?
+  createdAt    DateTime    @default(now())
+  sentAt       DateTime?
+  invitationId String
+  invitation   Invitation  @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextTryAt])
+}
+
+model RateLimit {
+  key         String   @id
+  count       Int
+  windowStart DateTime
+
+  @@index([windowStart])
+}
