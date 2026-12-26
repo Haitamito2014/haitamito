@@ -83,6 +83,8 @@ docker compose up -d --build
 
 L'application n'écoute que sur `127.0.0.1`. Un seul proxy doit se trouver devant elle : la limite de débit se fie à la dernière adresse de `X-Forwarded-For`. Avec Cloudflare en mode proxy, cette adresse serait celle de Cloudflare.
 
+**Oracle Cloud « Always Free »** : dans le Cloud Shell d'Oracle, réseau réglé sur « Public Network », lancer `docker/oracle.sh`. Le script crée le réseau et le serveur gratuit, installe le site, puis attend la ligne DNS. Il peut être relancé sans risque. Il a été testé contre une simulation d'Oracle, pas encore sur un vrai compte ni sur un processeur ARM.
+
 ### 3. Mise à jour
 
 ```bash
