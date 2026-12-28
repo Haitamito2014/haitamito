@@ -28,9 +28,9 @@ Pour le mettre en ligne : héberger ces fichiers statiques (GitHub Pages, Netlif
 
 ## À vérifier avant la mise en ligne
 
-- L'adresse `contact@northfaretech.com` (dans `index.html` et `CONTACT_EMAIL` de `assets/js/main.js`) doit exister dans Microsoft 365, par exemple en boîte aux lettres partagée.
+- L'adresse `contact@northfaretech.com` (dans `index.html` et les textes de `assets/js/main.js`) doit exister dans Microsoft 365, par exemple en boîte aux lettres partagée.
 - Aucune adresse postale ni téléphone n'est affiché : à ajouter quand l'adresse du siège est connue.
-- Le formulaire de contact n'a pas de serveur : il ouvre la messagerie du visiteur avec un e-mail pré-rempli.
+- Le formulaire de contact passe par FormSubmit (formsubmit.co). À la première demande, FormSubmit envoie un e-mail d'activation à `contact@northfaretech.com` : cliquer une fois sur le lien.
 
 ## Modifier les textes
 
