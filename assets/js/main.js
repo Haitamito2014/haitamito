@@ -70,16 +70,19 @@
     "f.name": "Full name", "f.company": "Company", "f.email": "Work email", "f.type": "You are",
     "f.o1": "Transport operator", "f.o2": "Travel agency", "f.o3": "Company", "f.o4": "Other",
     "f.msg": "Your needs", "f.submit": "Send request",
-    "f.ok": "Thank you! Your email app will open to send your request.",
+    "f.ok": "Thank you! Your request has been sent.",
     "f.err": "Please correct the highlighted fields.",
+    "f.sending": "Sending…",
+    "f.privacy": "Your details are only used to answer your request. They reach us through FormSubmit, an external service. To access, correct or delete them: contact@northfaretech.com.",
     "f.errName": "Please enter your name.",
     "f.errEmail": "Please enter a valid email address.",
 
     "footer.tag": "Travel Tech · Morocco"
   };
   var FR_EXTRA = {
-    "f.ok": "Merci ! Votre messagerie va s’ouvrir pour envoyer votre demande.",
+    "f.ok": "Merci ! Votre demande a bien été envoyée.",
     "f.err": "Merci de corriger les champs signalés.",
+    "f.sending": "Envoi en cours…",
     "f.errName": "Merci d’indiquer votre nom.",
     "f.errEmail": "Merci d’indiquer une adresse e-mail valide."
   };
@@ -91,7 +94,6 @@
     fr: ["demande → devis → option → paiement → billets", "groupe · 40 voyageurs · Casablanca → Tanger"],
     en: ["request → quote → option → payment → tickets", "group · 40 travellers · Casablanca → Tangier"]
   };
-  var CONTACT_EMAIL = "contact@northfaretech.com";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var heroVideo = document.getElementById("heroVideo");
@@ -228,6 +230,11 @@
 
   /* ---------- Contact form: pre-filled email (no backend yet) ---------- */
   var form = document.getElementById("contactForm");
+  if (/[?&]envoye=1(&|$)/.test(location.search)) {
+    var sent = document.getElementById("formNote");
+    sent.textContent = t("f.ok"); sent.className = "form__note ok";
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var note = document.getElementById("formNote");
@@ -246,18 +253,13 @@
       form.elements[nameOk ? "email" : "name"].focus();
       return;
     }
-    var en = current === "en";
-    var subject = "Northfare — " + (en ? "Demo request" : "Demande de démo") + " — " + (d.get("company") || name);
-    var body = [
-      (en ? "Name" : "Nom") + ": " + name,
-      (en ? "Company" : "Société") + ": " + (d.get("company") || "-"),
-      "Email: " + email,
-      (en ? "Profile" : "Profil") + ": " + d.get("type"),
-      "",
-      String(d.get("message") || "")
-    ].join("\n");
-    note.textContent = t("f.ok"); note.className = "form__note ok";
-    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    // Envoi par FormSubmit, qui affiche son contrôle anti-robot puis renvoie sur _next.
+    var btn = form.querySelector("button[type=submit]");
+    form.elements._subject.value = "Northfare — " + (current === "en" ? "Demo request" : "Demande de démo") + " — " + (d.get("company") || name);
+    note.textContent = t("f.sending"); note.className = "form__note";
+    btn.disabled = true;
+    window.addEventListener("pageshow", function () { btn.disabled = false; note.textContent = ""; }, { once: true });
+    form.submit();
   });
 
   var y = document.getElementById("year");

@@ -201,7 +201,9 @@
         <p class="contact__lead" data-i18n="ct.lead">Dites-nous ce que vous souhaitez vendre ou gérer. Nous revenons vers vous pour organiser une démonstration.</p>
         <p class="terminal"><span class="prompt">@</span> <a href="mailto:contact@northfaretech.com">contact@northfaretech.com</a></p>
       </div>
-      <form class="form" id="contactForm" novalidate data-reveal>
+      <form class="form" id="contactForm" action="https://formsubmit.co/contact@northfaretech.com" method="POST" novalidate data-reveal>
+        <input type="hidden" name="_subject" value="Northfare — Demande de démo"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://northfaretech.com/?envoye=1#contact">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="form__row">
           <label><span data-i18n="f.name">Nom complet</span><input name="name" required autocomplete="name" aria-describedby="err-name"><small class="form__err" id="err-name"></small></label>
           <label><span data-i18n="f.company">Société</span><input name="company" autocomplete="organization"></label>
@@ -217,6 +219,7 @@
         </label>
         <label><span data-i18n="f.msg">Votre besoin</span><textarea name="message" rows="3"></textarea></label>
         <button type="submit" class="btn btn--light btn--block"><span data-i18n="f.submit">Envoyer la demande</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+        <p class="form__note" data-i18n="f.privacy">Vos informations servent uniquement à répondre à votre demande. Elles nous sont transmises par FormSubmit, un service externe. Pour les consulter, les corriger ou les faire supprimer : contact@northfaretech.com.</p>
         <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -235,6 +238,6 @@
   <p>© <span id="year">2026</span> Northfare · <span data-i18n="footer.tag">Travel Tech · Maroc</span></p>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
